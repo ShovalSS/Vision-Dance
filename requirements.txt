@@ -1,0 +1,10 @@
+# Versions recorded in the session files (Python 3.13, Google Colab)
+tensorflow==2.21.0
+mediapipe==1.2.3
+scikit-learn==1.6.1
+# Version not recorded
+numpy
+pandas
+scipy
+matplotlib
+opencv-python

@@ -1,0 +1,11 @@
+Experiment,Test Accuracy (%),Macro-F1,Delta Acc (%)
+Baseline (Clean Test Set),85.71,0.86,0.0
+Edge Crop 15% (Shorter Context),86.34,0.865,0.62
+Edge Crop 25% (Shorter Context),87.58,0.877,1.86
+Velocity x0.5 (Simulated Slower),85.09,0.853,-0.62
+Velocity x2.0 (Simulated Faster),78.26,0.783,-7.45
+Velocity After Resample (No Dur.),85.71,0.859,0.0
+Ablation: NO Velocity (Pos+Leg),69.57,0.69,-16.15
+Ablation: NO Position (Vel+Leg),77.64,0.779,-8.07
+Ablation: NO Leg Bio (Pos+Vel),76.4,0.762,-9.32
+Ablation: Velocity ONLY,57.14,0.545,-28.57

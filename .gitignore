@@ -1,0 +1,9 @@
+*.zip
+*.mp4
+*.mov
+*.avi
+*.mkv
+cache/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

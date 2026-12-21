@@ -1,0 +1,23 @@
+===== TEST video-level =====
+Accuracy: 0.8696   Macro-F1: 0.8718
+
+              precision    recall  f1-score   support
+
+     balance      0.711     0.844     0.771        32
+     echappe      0.879     0.906     0.892        32
+   pirouette      1.000     0.788     0.881        33
+    sissonne      0.838     0.969     0.899        32
+        none      1.000     0.844     0.915        32
+
+    accuracy                          0.870       161
+   macro avg      0.885     0.870     0.872       161
+weighted avg      0.886     0.870     0.872       161
+
+F1 for 'none' class (none): 0.915
+
+Confusion matrix (rows = true, cols = predicted):
+[[27  1  0  4  0]
+ [ 2 29  0  1  0]
+ [ 6  0 26  1  0]
+ [ 0  1  0 31  0]
+ [ 3  2  0  0 27]]

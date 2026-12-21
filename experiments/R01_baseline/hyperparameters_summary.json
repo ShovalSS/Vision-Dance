@@ -1,0 +1,125 @@
+{
+  "session": "session_20261201_104230",
+  "hyperparameters": {
+    "zip_path": "/content/drive/MyDrive/Colab Notebooks/final project/TCN_model/dataset.zip",
+    "data_dir": "/content/data",
+    "base_dir": "/content/drive/MyDrive/Colab Notebooks/final project/TCN_model",
+    "none_class_name": "none",
+    "class_names": [
+      "balance",
+      "echappe",
+      "pirouette",
+      "sissonne",
+      "none"
+    ],
+    "num_classes": 5,
+    "model_complexity": 1,
+    "min_det_conf": 0.5,
+    "min_track_conf": 0.5,
+    "target_fps": null,
+    "min_frames": 20,
+    "subject_regex": null,
+    "test_frac": 0.2,
+    "val_frac": 0.15,
+    "seed": 42,
+    "window": 31,
+    "stride_train": 8,
+    "stride_eval": 32,
+    "filters": 32,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.2,
+    "l2": 0.001,
+    "causal": false,
+    "batch_size": 32,
+    "epochs": 150,
+    "lr": 0.001,
+    "augment": true,
+    "es_patience": 15,
+    "rlrop_patience": 6
+  },
+  "class_weights": {
+    "0": 1.1263157894736842,
+    "1": 1.07,
+    "2": 1.2298850574712643,
+    "3": 1.07,
+    "4": 0.6993464052287581
+  },
+  "data": {
+    "layout": "pre-split folders",
+    "recordings": {
+      "train": 535,
+      "val": 149,
+      "test": 144
+    },
+    "windows": {
+      "train": 535,
+      "val": 149,
+      "test": 144
+    },
+    "train_window_class_counts": {
+      "balance": 95,
+      "echappe": 100,
+      "pirouette": 87,
+      "sissonne": 100,
+      "none": 153
+    },
+    "n_features": 198
+  },
+  "model": {
+    "parameters": 25701
+  },
+  "training": {
+    "epochs_run": 28,
+    "best_epoch": 13,
+    "best_val_loss": 1.517487645149231
+  },
+  "test_results": {
+    "test_window_level": {
+      "accuracy": 0.7013888888888888,
+      "macro_f1": 0.7228617419085419,
+      "none_f1": 0.8,
+      "per_class_f1": {
+        "balance": 0.5797101449275363,
+        "echappe": 0.5161290322580645,
+        "pirouette": 0.896551724137931,
+        "sissonne": 0.821917808219178,
+        "none": 0.8
+      }
+    },
+    "test_video_level": {
+      "accuracy": 0.7013888888888888,
+      "macro_f1": 0.7228617419085419,
+      "none_f1": 0.8,
+      "per_class_f1": {
+        "balance": 0.5797101449275363,
+        "echappe": 0.5161290322580645,
+        "pirouette": 0.896551724137931,
+        "sissonne": 0.821917808219178,
+        "none": 0.8
+      }
+    },
+    "test_window_level_tau": {
+      "accuracy": 0.7013888888888888,
+      "macro_f1": 0.7169979143379941,
+      "none_f1": 0.7931034482758621,
+      "per_class_f1": {
+        "balance": 0.5882352941176471,
+        "echappe": 0.5245901639344263,
+        "pirouette": 0.8571428571428571,
+        "sissonne": 0.821917808219178,
+        "none": 0.7931034482758621
+      }
+    },
+    "tau": 0.35
+  },
+  "environment": {
+    "tensorflow": "2.21.0",
+    "mediapipe": "1.2.3",
+    "python": "3.13.16"
+  }
+}

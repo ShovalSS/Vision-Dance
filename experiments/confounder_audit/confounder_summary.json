@@ -1,0 +1,38 @@
+{
+  "timestamp": "20261216_093206",
+  "output_base_dir": "/content/drive/MyDrive/Colab Notebooks/final project/TCN_model/session_kfold5_20261206_075858",
+  "total_clips": 894,
+  "test_clips": 161,
+  "baseline_test_accuracy": 0.8571,
+  "duration_only_lr_acc": 0.4037,
+  "duration_only_dt_acc": 0.4658,
+  "duration_only_dt_macro_f1": 0.4638,
+  "prefix_only_acc": 0.764,
+  "shared_recording_groups": 6,
+  "speed_shortcut_flips": {
+    "pirouette_to_balance_clean": 7,
+    "pirouette_to_balance_vel_x0_5": 7,
+    "pirouette_total": 33,
+    "balance_to_pirouette_clean": 1,
+    "balance_to_pirouette_vel_x2_0": 2,
+    "balance_total": 32
+  },
+  "verdict": [
+    {
+      "status": "HIGH RISK",
+      "message": "Clip duration alone predicts classes at 46.6% (chance = 20.0%)."
+    },
+    {
+      "status": "WARNING",
+      "message": "Source/prefix predicts at 76.4%, with 6 shared recording groups between Train+Val and Test."
+    },
+    {
+      "status": "OK",
+      "message": "TCN uses spatial geometry well (No-Vel acc = 69.6%, drop = 16.1%, Vel-After-Resample drop = 0.0%)."
+    },
+    {
+      "status": "OK",
+      "message": "Robust to clip edge trimming (25% crop drop is only -1.9%)."
+    }
+  ]
+}

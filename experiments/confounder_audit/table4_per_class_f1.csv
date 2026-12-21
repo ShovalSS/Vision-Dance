@@ -1,0 +1,5 @@
+Condition,balance,echappe,pirouette,sissonne,none
+Clean Baseline,0.75,0.889,0.847,0.912,0.9
+Vel After Resample,0.771,0.871,0.867,0.899,0.885
+NO Velocity,0.674,0.625,0.565,0.9,0.683
+Velocity x0.5,0.779,0.885,0.8,0.952,0.848
