@@ -13,4 +13,9 @@ Written for Google Colab with Google Drive; the paths in `Config` point to the p
 | `train_tcn_7` | R24–R28 | series C: two eye landmarks |
 | `train_tcn_8_k_folds` | KF1 | 5 folds by clip |
 | `train_tcn_9_k_folds_new_dataset` | KF2 | 5 folds by source video, dataset v2 |
+| `train_tcn_10_aspect_fps` | KF3, KF4 | aspect-ratio and frame-rate corrections; 5 seeds with separate early-stopping videos |
+| `build_annchor_pose` | dataset v3 | skeletons of all UJAnnChor videos in one file (run once, before 11–13) |
+| `train_tcn_11` | KF5 | UJAnnChor only |
+| `train_tcn_12_hip` | KF6 | hip height, with and without, 3 seeds |
+| **`train_tcn_13_final`** | **KF7** | **final model** |
 | `confounder_shortcut_audit` | confounder audit | tests KF1 for shortcuts |

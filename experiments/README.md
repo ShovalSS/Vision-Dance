@@ -1,6 +1,8 @@
 # Experiments
 
-30 training sessions: 28 single-model runs and two 5-fold runs. Each folder has the full configuration (`hyperparameters_summary.json`), training curves, the test confusion matrix and a short explanation. All single-model results are also in [`all_runs.csv`](all_runs.csv).
+36 training sessions: 28 single-model runs (R01–R28) and 8 cross-validation sessions (KF1–KF7; KF3 was run twice). Each folder has the results, the figures and a short explanation. Tables with all results: [`all_runs.csv`](all_runs.csv) for R01–R28 and [`all_kfold_runs.csv`](all_kfold_runs.csv) for KF1–KF7.
+
+**The final model is [KF7](KF7_final_model).**
 
 **Fixed in all runs:** 31 frames per clip, 3 TCN blocks (kernel 3, dilations 1-2-4), Adam (learning rate 0.001), batch 32, up to 150 epochs with early stopping (patience 15), learning-rate reduction (patience 6), noise / scale / time-mask augmentation, class weights.
 
@@ -61,19 +63,38 @@ Even with a fixed seed, a run is not exactly repeatable: R06 and R09 have the sa
 
 </details>
 
-## 3. Five-fold cross-validation
+## 3. Five-fold cross-validation (datasets v1 and v2)
 
 | Run | What changed | Dataset | Cross-validation accuracy | Test ensemble |
 |:--|:--|:--:|:--:|:--:|
 | [KF1](KF1_kfold_by_clip) | Series C configuration; 5 folds drawn by clip | v1 | 95.50 ± 3.04% | 85.71% (138/161) |
 | [KF2](KF2_kfold_by_source_video) | Folds and test set drawn by source video | v2 | 83.17 ± 6.15% | 93.46% (143/153) |
 
-KF1 is affected by clips of the same source video on both sides of the split; see [`data/`](../data). The test results come from different test sets and cannot be compared directly.
+| [KF3](KF3_aspect_fps_fix) | Aspect-ratio correction and velocity per second; two identical runs | v2 | 82.21 ± 6.68% and 84.05 ± 6.49% | 92.16% (141/153) and 92.81% (142/153) |
+| [KF4](KF4_seeds_separate_stopping) | Early stopping on separate videos; 5 seeds, with the corrections | v2 | 79.4 ± 1.8% | 90.6 ± 1.9% |
+| | The same, without the corrections | v2 | 81.2 ± 1.0% | 92.2 ± 1.0% |
 
-## 4. Confounder audit
+The ± is over the 5 folds in KF1–KF3 and over the 5 seeds in KF4.
+
+KF1 is affected by clips of the same source video on both sides of the split; see [`data/`](../data). The test set of KF1 is different from the test set of KF2–KF4, so they cannot be compared directly.
+
+## 4. UJAnnChor only (dataset v3)
+
+| Run | What changed | Features | New videos (cross-validation) | New works (cross-validation) | Official test |
+|:--|:--|:--:|:--:|:--:|:--:|
+| [KF5](KF5_annchor_only) | All clips from UJAnnChor, official split | 150 | 91.41% | 83.42% | 92.90% (301/324) |
+| [KF6](KF6_hip_height) | Without hip height, 3 seeds | 150 | 91.0 ± 1.4% | 85.3 ± 1.0% | not used |
+| | With hip height, 3 seeds | 152 | 94.8 ± 0.7% | 89.7 ± 1.0% | not used |
+| **[KF7](KF7_final_model)** | **Final model**, with hip height | 152 | **94.75%** | – | **96.30%** (312/324) |
+
+*New videos* – no clip of the measured videos is in training. *New works* – the whole choreographic work is not in training. KF5 measured new works on all 1,791 clips, KF6 on the 1,467 training clips.
+
+## 5. Confounder audit
 
 [`confounder_audit/`](confounder_audit) – does the model rely on clip length or other shortcuts?
 
 ## Note on the test set
 
 In stage 1 the test accuracy was looked at after every run, and it guided the next step. These results show the development process, and are not a one-time test on unseen data.
+
+The test set of dataset v2 was also measured several times (KF2–KF4). The official test set of dataset v3 was measured twice: in KF5 and with the final model (KF7). KF6 did not use it, and the hip-height features were chosen by cross-validation only.

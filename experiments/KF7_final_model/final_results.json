@@ -1,0 +1,67 @@
+{
+  "config": {
+    "base_dir": "/content/drive/MyDrive/Colab Notebooks/final project/TCN_model",
+    "h5_name": "annchor_pose.h5",
+    "class_names": [
+      "balance",
+      "echappe",
+      "pirouette",
+      "sissonne",
+      "none"
+    ],
+    "num_classes": 5,
+    "min_seconds": 0.5,
+    "max_seconds": 2.1,
+    "min_pose_found": 0.8,
+    "max_clips": 400,
+    "window": 31,
+    "filters": 16,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.35,
+    "l2": 0.005,
+    "causal": false,
+    "batch_size": 32,
+    "epochs": 150,
+    "lr": 0.001,
+    "augment": true,
+    "flip_aug": true,
+    "es_patience": 15,
+    "rlrop_patience": 6,
+    "n_splits": 5,
+    "seed": 42
+  },
+  "features": 152,
+  "cross_validation": {
+    "accuracy": 0.9475119291070211,
+    "macro_f1": 0.9478783477257,
+    "none_f1": 0.91324200913242,
+    "per_class_f1": {
+      "balance": 0.95,
+      "echappe": 0.9531502423263328,
+      "pirouette": 0.9570552147239264,
+      "sissonne": 0.9659442724458205,
+      "none": 0.91324200913242
+    }
+  },
+  "official_test": {
+    "accuracy": 0.9629629629629629,
+    "macro_f1": 0.9649483523012934,
+    "none_f1": 0.951048951048951,
+    "per_class_f1": {
+      "balance": 0.975,
+      "echappe": 1.0,
+      "pirouette": 0.954248366013072,
+      "sissonne": 0.9444444444444444,
+      "none": 0.951048951048951
+    }
+  },
+  "test_accuracy_95": [
+    0.9269836811128946,
+    0.9879518072289156
+  ]
+}

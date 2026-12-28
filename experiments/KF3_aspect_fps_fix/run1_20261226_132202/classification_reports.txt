@@ -1,0 +1,49 @@
+===== 5-fold OOF (train+val pooled) =====
+===== 5-fold OOF (train+val pooled) =====
+Accuracy: 0.8192   Macro-F1: 0.8197
+
+              precision    recall  f1-score   support
+
+     balance      0.866     0.786     0.824       140
+     echappe      0.783     0.810     0.796       147
+   pirouette      0.784     0.916     0.845       131
+    sissonne      0.759     0.906     0.826       139
+        none      0.923     0.717     0.807       184
+
+    accuracy                          0.819       741
+   macro avg      0.823     0.827     0.820       741
+weighted avg      0.829     0.819     0.818       741
+
+F1 for 'none' class (none): 0.807
+
+Confusion matrix (rows = true, cols = predicted):
+[[110   5  10  12   3]
+ [  3 119   4  14   7]
+ [  5   2 120   3   1]
+ [  2   2   9 126   0]
+ [  7  24  10  11 132]]
+
+===== TEST 5-fold soft-voting ensemble =====
+===== TEST 5-fold soft-voting ensemble =====
+Accuracy: 0.9216   Macro-F1: 0.9229
+
+              precision    recall  f1-score   support
+
+     balance      0.960     0.923     0.941        26
+     echappe      0.938     0.833     0.882        36
+   pirouette      0.920     0.958     0.939        24
+    sissonne      0.829     1.000     0.906        29
+        none      0.972     0.921     0.946        38
+
+    accuracy                          0.922       153
+   macro avg      0.924     0.927     0.923       153
+weighted avg      0.927     0.922     0.922       153
+
+F1 for 'none' class (none): 0.946
+
+Confusion matrix (rows = true, cols = predicted):
+[[24  0  2  0  0]
+ [ 0 30  0  5  1]
+ [ 0  0 23  1  0]
+ [ 0  0  0 29  0]
+ [ 1  2  0  0 35]]
