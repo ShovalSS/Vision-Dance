@@ -27,4 +27,4 @@ KF6,without hip height,2,new videos,v3,150,0.9257,0.9282,
 KF6,with hip height,2,new videos,v3,152,0.9543,0.9534,
 KF6,without hip height,2,new works,v3,150,0.8643,0.8709,
 KF6,with hip height,2,new works,v3,152,0.9059,0.9082,
-KF7,final model,42,new videos,v3,152,0.9475,0.9479,0.963
+KF7,TCN movement classification model,42,new videos,v3,152,0.9475,0.9479,0.963

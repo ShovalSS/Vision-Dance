@@ -43,7 +43,7 @@ Share of clips classified correctly, by original step (mean of 3 seeds):
 | `pirouette` | Pirouette | 327 | 93% | 96% | 92% | 96% |
 | `sissonne` | SissonneF | 327 | 93% | 96% | 75% | 83% |
 
-**How to read it.** *Tour en l'air* went from 51% to 97% on new videos and from 59% to 94% on new works. Hip height is therefore part of the final model. The F1 of `balance`, which has no jump, went down slightly (less than 0.01).
+**How to read it.** *Tour en l'air* went from 51% to 97% on new videos and from 59% to 94% on new works. Hip height is therefore part of the TCN movement classification model (KF7). The F1 of `balance`, which has no jump, went down slightly (less than 0.01).
 
 **What was not solved.** The sissonne clips of the work TCM improved only from 5% to 29% when TCM was not in training. *Courus* is still the weakest step (81% on new videos, 72% on new works).
 

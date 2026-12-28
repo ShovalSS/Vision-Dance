@@ -2,7 +2,7 @@
 
 36 training sessions: 28 single-model runs (R01–R28) and 8 cross-validation sessions (KF1–KF7; KF3 was run twice). Each folder has the results, the figures and a short explanation. Tables with all results: [`all_runs.csv`](all_runs.csv) for R01–R28 and [`all_kfold_runs.csv`](all_kfold_runs.csv) for KF1–KF7.
 
-**The final model is [KF7](KF7_final_model).**
+**The current TCN movement classification model is [KF7](KF7_tcn_movement_classification).**
 
 **Fixed in all runs:** 31 frames per clip, 3 TCN blocks (kernel 3, dilations 1-2-4), Adam (learning rate 0.001), batch 32, up to 150 epochs with early stopping (patience 15), learning-rate reduction (patience 6), noise / scale / time-mask augmentation, class weights.
 
@@ -85,7 +85,7 @@ KF1 is affected by clips of the same source video on both sides of the split; se
 | [KF5](KF5_annchor_only) | All clips from UJAnnChor, official split | 150 | 91.41% | 83.42% | 92.90% (301/324) |
 | [KF6](KF6_hip_height) | Without hip height, 3 seeds | 150 | 91.0 ± 1.4% | 85.3 ± 1.0% | not used |
 | | With hip height, 3 seeds | 152 | 94.8 ± 0.7% | 89.7 ± 1.0% | not used |
-| **[KF7](KF7_final_model)** | **Final model**, with hip height | 152 | **94.75%** | – | **96.30%** (312/324) |
+| **[KF7](KF7_tcn_movement_classification)** | **TCN movement classification model**, with hip height | 152 | **94.75%** | – | **96.30%** (312/324) |
 
 *New videos* – no clip of the measured videos is in training. *New works* – the whole choreographic work is not in training. KF5 measured new works on all 1,791 clips, KF6 on the 1,467 training clips.
 
@@ -97,4 +97,4 @@ KF1 is affected by clips of the same source video on both sides of the split; se
 
 In stage 1 the test accuracy was looked at after every run, and it guided the next step. These results show the development process, and are not a one-time test on unseen data.
 
-The test set of dataset v2 was also measured several times (KF2–KF4). The official test set of dataset v3 was measured twice: in KF5 and with the final model (KF7). KF6 did not use it, and the hip-height features were chosen by cross-validation only.
+The test set of dataset v2 was also measured several times (KF2–KF4). The official test set of dataset v3 was measured twice: in KF5 and in KF7. KF6 did not use it, and the hip-height features were chosen by cross-validation only.

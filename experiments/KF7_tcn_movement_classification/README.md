@@ -1,8 +1,8 @@
-# KF7 – final model
+# KF7 – TCN movement classification model
 
-`final_model` · notebook `train_tcn_13_final` · dataset v3
+Session folder `final_model` · notebook `train_tcn_13_final` · dataset v3
 
-**This is the model used in the project.** It is the KF6 model with hip height (152 features), trained on the UJAnnChor training clips and measured on the official test set.
+**This is the current version of the TCN movement classification model.** The other modules of VisionDance are still in development. It is the KF6 model with hip height (152 features), trained on the UJAnnChor training clips and measured on the official test set.
 
 | | Cross-validation (1,467 clips) | Official test, ensemble (324 clips) |
 |:--|:--:|:--:|

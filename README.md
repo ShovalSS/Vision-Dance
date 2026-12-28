@@ -17,9 +17,9 @@ VisionDance operates in two complementary modes:
 
 ## Completed Module: Ballet Movement Classifier (MediaPipe + TCN)
 
-The final model classifies a short clip into `balance`, `echappe`, `pirouette`, `sissonne` or `none` (another ballet step), from the dancer's skeleton only.
+The TCN movement classification model classifies a short clip into `balance`, `echappe`, `pirouette`, `sissonne` or `none` (another ballet step), from the dancer's skeleton only.
 
-| Final model ([KF7](experiments/KF7_final_model)) | Accuracy | Macro-F1 |
+| TCN movement classification model ([KF7](experiments/KF7_tcn_movement_classification)) | Accuracy | Macro-F1 |
 | :--- | :---: | :---: |
 | Official test set (324 clips from 47 videos that were not in training) | **96.30%** (312/324) | 0.965 |
 | 5-fold cross-validation, new videos (1,467 clips) | 94.75% | 0.948 |
@@ -35,7 +35,7 @@ The 95% range of the test accuracy is 92.7% – 98.8%.
 | `sissonne` | 0.958 | 0.932 | 0.944 | 73 |
 | `none` | 0.971 | 0.932 | 0.951 | 73 |
 
-![Final model: confusion matrix on the official test set](experiments/KF7_final_model/confusion_matrix_test.png)
+![TCN movement classification model: confusion matrix on the official test set](experiments/KF7_tcn_movement_classification/confusion_matrix_test.png)
 
 ### Dataset
 * **Source:** [UJAnnChor](https://github.com/dvanderhaar/UJAnnChor) only (Margaux Bowditch and Dustin van der Haar, ICPR 2024; CC BY-NC-SA 4.0). Clips from YouTube and the AIST Dance Video Database, used in the first stages, are no longer part of the dataset.
@@ -55,7 +55,7 @@ The 95% range of the test accuracy is 92.7% – 98.8%.
 * **Training:** Adam, balanced class weights, early stopping on separate source videos that are not used for measuring.
 * **Ensemble:** 5 models from 5-fold cross-validation, probabilities averaged (soft voting).
 * **Size:** 7,509 parameters per model, 37,545 for the ensemble.
-* **Files:** models, scalers and a loading example are in [`experiments/KF7_final_model/`](experiments/KF7_final_model).
+* **Files:** models, scalers and a loading example are in [`experiments/KF7_tcn_movement_classification/`](experiments/KF7_tcn_movement_classification).
 
 ### Development at a Glance
 
@@ -70,7 +70,7 @@ All 36 training sessions are documented in [`experiments/`](experiments).
 | [KF4](experiments/KF4_seeds_separate_stopping) | Separate early-stopping videos, 5 seeds | v2 | 79.4% ± 1.8% | 90.6% ± 1.9% |
 | [KF5](experiments/KF5_annchor_only) | UJAnnChor only | v3 | 91.41% | 92.90% |
 | [KF6](experiments/KF6_hip_height) | Hip height, 3 seeds with and without | v3 | 91.0% → 94.8% | not used |
-| **[KF7](experiments/KF7_final_model)** | **Final model** | v3 | **94.75%** | **96.30%** |
+| **[KF7](experiments/KF7_tcn_movement_classification)** | **TCN movement classification model, with hip height** | v3 | **94.75%** | **96.30%** |
 
 **How to read the table.** The test sets of v1, v2 and v3 are different, so results of different datasets cannot be compared directly. The KF1 cross-validation result is too optimistic: clips cut from the same source video were on both sides of the split. The ± is over the folds in KF1–KF2 and over the seeds in the other rows.
 
@@ -79,7 +79,7 @@ All 36 training sessions are documented in [`experiments/`](experiments).
 * 13 of the 14 works in the test set also appear in training, in other videos. For works that were never seen, the 89.7% above is the better estimate.
 * `none` does not include walking, standing or transitions between steps.
 * All clips are stage performances, 0.5–2.1 seconds long and already cut around the step. The model has not been tested on webcam or phone videos.
-* Four of the 12 test errors are probably a labelling error in the dataset ([details](experiments/KF7_final_model)). The reported result was not changed.
+* Four of the 12 test errors are probably a labelling error in the dataset ([details](experiments/KF7_tcn_movement_classification)). The reported result was not changed.
 
 ---
 
@@ -87,7 +87,8 @@ All 36 training sessions are documented in [`experiments/`](experiments).
 
 ```
 notebooks/     dataset and training notebooks, with outputs
-experiments/   one folder per run: results, figures, explanation; KF7 is the final model
+experiments/   one folder per run: results, figures, explanation; KF7 is the current
+               TCN movement classification model
 data/          the three dataset versions: clip tables and description (no videos)
 scripts/       creation of dataset v2, and the annotation table of dataset v3
 ```
@@ -109,7 +110,7 @@ scripts/       creation of dataset v2, and the annotation table of dataset v3
 - [x] Ballet dataset curation and 5-class movement classifier (5-Fold TCN Ensemble)
 - [x] Re-split by source video and retraining (83.17% ± 6.15% cross-validation accuracy)
 - [x] Dataset from UJAnnChor only, with its official train / test split
-- [x] Final classifier with hip-height features (96.30% on the official test set)
+- [x] TCN movement classification model with hip-height features (96.30% on the official test set)
 - [ ] CPU inference latency profiling on target laptop hardware
 - [ ] Real-time technical optimization engine (joint angles, CoM, Live UI overlay)
 - [ ] Choreographic synchronization engine (FastDTW, weighted scoring, Summary Dashboard)
@@ -122,4 +123,4 @@ scripts/       creation of dataset v2, and the annotation table of dataset v3
 * **Author:** Shoval Shemesh Srugo — B.Sc. Electrical Engineering (Signal Processing & Computers), Afeka College of Engineering
 * **Project Advisor:** Roman Frenkel
 
-Claude (Anthropic) assisted in identifying the source videos for dataset v2, writing and adapting the notebooks from KF2 onwards (including dataset v3 and the final model), analysing the results, and organizing this repository.
+Claude (Anthropic) assisted in identifying the source videos for dataset v2, writing and adapting the notebooks from KF2 onwards (including dataset v3 and KF7), analysing the results, and organizing this repository.

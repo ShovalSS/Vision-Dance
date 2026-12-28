@@ -1,6 +1,6 @@
 # Datasets
 
-Three versions were used during the project. The final model uses **v3**.
+Three versions were used during the project. The current TCN movement classification model (KF7) uses **v3**.
 
 | Version | Source | Clips | Split | Runs |
 |:--|:--|:--:|:--|:--|

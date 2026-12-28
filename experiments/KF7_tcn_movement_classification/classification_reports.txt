@@ -1,5 +1,4 @@
 ===== 5-fold cross-validation (train clips) =====
-===== final cross-validation =====
 Accuracy: 0.9475   Macro-F1: 0.9479
 
               precision    recall  f1-score   support
@@ -24,7 +23,6 @@ Confusion matrix (rows = true, cols = predicted):
  [  2  12   9   4 300]]
 
 ===== official TEST, 5-model ensemble =====
-===== final TEST ensemble =====
 Accuracy: 0.9630   Macro-F1: 0.9649
 
               precision    recall  f1-score   support

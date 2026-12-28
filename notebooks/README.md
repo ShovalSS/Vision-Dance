@@ -17,5 +17,5 @@ Written for Google Colab with Google Drive; the paths in `Config` point to the p
 | `build_annchor_pose` | dataset v3 | skeletons of all UJAnnChor videos in one file (run once, before 11–13) |
 | `train_tcn_11` | KF5 | UJAnnChor only |
 | `train_tcn_12_hip` | KF6 | hip height, with and without, 3 seeds |
-| **`train_tcn_13_final`** | **KF7** | **final model** |
+| **`train_tcn_13_final`** | **KF7** | **TCN movement classification model** |
 | `confounder_shortcut_audit` | confounder audit | tests KF1 for shortcuts |
