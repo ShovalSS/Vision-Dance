@@ -123,4 +123,4 @@ scripts/       creation of dataset v2, and the annotation table of dataset v3
 * **Author:** Shoval Shemesh Srugo — B.Sc. Electrical Engineering (Signal Processing & Computers), Afeka College of Engineering
 * **Project Advisor:** Roman Frenkel
 
-Claude (Anthropic) assisted in identifying the source videos for dataset v2, writing and adapting the notebooks from KF2 onwards (including dataset v3 and KF7), analysing the results, and organizing this repository.
+Claude (Anthropic) assisted in identifying the source videos for dataset v2 and organizing this repository.
